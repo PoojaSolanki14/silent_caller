@@ -1,0 +1,24 @@
+# Flutter / Dart
+.dart_tool/
+.packages
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+*.iml
+
+# Android
+android/.gradle/
+android/local.properties
+android/app/debug/
+android/app/profile/
+
+# Release signing — these must never be committed.
+# Losing upload-keystore.p12 means you can never ship an update to an app
+# published with it, so keep an offline backup somewhere safe.
+android/key.properties
+android/*.p12
+android/*.jks
+
+# IDE
+.idea/
+.vscode/
