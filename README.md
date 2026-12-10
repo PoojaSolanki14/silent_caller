@@ -14,6 +14,7 @@ The call still shows on screen and still lands in your call log — it just does
 ![Platform](https://img.shields.io/badge/Platform-Android-3DDC84?logo=android&logoColor=white)
 ![No internet](https://img.shields.io/badge/Network-none-success)
 ![Version](https://img.shields.io/badge/version-1.0.0-blue)
+![License](https://img.shields.io/badge/license-All%20rights%20reserved-red)
 
 ### [⬇️ Download the APK](apk/SilentCaller-v1.0.0.apk)
 
@@ -269,6 +270,14 @@ Allow the Contacts permission — tap **Open settings** on the picker screen.
 
 **Auto-reply isn't sending**
 Allow the SMS permission, and remember it only replies to contacts on your list (never unknown numbers), once per 30 minutes.
+
+---
+
+## 📜 License
+
+**Copyright © 2026 Pooja Solanki. All rights reserved.**
+
+You are welcome to **view** this code and **install the app** for personal use. You may **not** copy, modify, reuse, publish, sell or submit this project (or any part of it) as your own without written permission. See [LICENSE](LICENSE) for the full terms.
 
 ---
 
