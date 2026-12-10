@@ -1,235 +1,279 @@
+<div align="center">
+
+<img src="screenshots/app_icon.webp" width="110" alt="Silent Caller icon" />
+
 # Silent Caller
 
-Android app: calls from a chosen set of contacts arrive **without any sound**.
-The call still reaches the screen and still lands in the call log — it just
-doesn't make noise. Nobody is blocked unless you ask for it.
+**Calls from the people you choose arrive without a sound.**
 
-Android only. iOS gives apps no access to incoming calls or the ringer, so the
-iOS build is a placeholder.
+The call still shows on screen and still lands in your call log — it just doesn't ring. Nobody is blocked unless you ask for it.
 
-## How it silences a call
+![Flutter](https://img.shields.io/badge/Flutter-3.x-02569B?logo=flutter&logoColor=white)
+![Kotlin](https://img.shields.io/badge/Native-Kotlin-7F52FF?logo=kotlin&logoColor=white)
+![Material 3](https://img.shields.io/badge/Material%203-Dynamic%20colour-6750A4)
+![Platform](https://img.shields.io/badge/Platform-Android-3DDC84?logo=android&logoColor=white)
+![No internet](https://img.shields.io/badge/Network-none-success)
+![Version](https://img.shields.io/badge/version-1.0.0-blue)
 
-Two mechanisms, picked automatically:
+### [⬇️ Download the APK](apk/SilentCaller-v1.0.0.apk)
 
-| Mode | When | Behaviour |
+</div>
+
+---
+
+## 📑 Contents
+
+1. [Screenshots](#-screenshots)
+2. [Features](#-features)
+3. [Download & install the APK](#-download--install-the-apk)
+4. [How to use the app](#-how-to-use-the-app)
+5. [Permissions explained](#-permissions-explained)
+6. [Privacy & security](#-privacy--security)
+7. [Tech stack](#-tech-stack)
+8. [Build it from source](#-build-it-from-source)
+9. [Project structure](#-project-structure)
+10. [FAQ & troubleshooting](#-faq--troubleshooting)
+
+---
+
+## 📸 Screenshots
+
+| Home (paused) | Add a contact | Contact added | Active — call screening |
+|:---:|:---:|:---:|:---:|
+| <img src="screenshots/silent_caller_1.webp" width="200" /> | <img src="screenshots/silent_caller_2.webp" width="200" /> | <img src="screenshots/silent_caller_3.webp" width="200" /> | <img src="screenshots/silent_caller_4.webp" width="200" /> |
+| **Unknown callers silenced** | **Settings** | **More settings** | |
+| <img src="screenshots/silent_caller_5.webp" width="200" /> | <img src="screenshots/silent_caller_6.webp" width="200" /> | <img src="screenshots/silent_caller_7.webp" width="200" /> | |
+
+---
+
+## ✨ Features
+
+| | Feature | What it does |
 |---|---|---|
-| **Call screening** (primary) | Android 10+ and you grant the call screening role | The system asks us about the call *before it rings*. We answer `setSilenceCall(true)`. Zero ringtone escapes, and calls can be declined outright. |
-| **Ringer mute** (fallback) | Android 7–9, or the screening role was declined | A `PHONE_STATE` receiver reads the incoming number and drops the ringer. A short burst of ringtone can slip through, and "Decline" degrades to silencing. |
+| 🔕 | **Silence chosen contacts** | Pick people from your contacts or type a number — their calls won't ring |
+| 🎚️ | **Three actions per contact** | **Silent**, **Vibrate** only, or **Decline** the call |
+| ❓ | **Silence unknown callers** | One switch silences every number that isn't in your contacts |
+| 🔁 | **Repeat-caller escape** | If the same person calls again within 1–15 min (default 3), the call rings — for emergencies |
+| 🕘 | **Active hours** | Only silence at certain times and on chosen weekdays (overnight like 22:00 → 07:00 works) |
+| 🔔 | **Quiet notification** | A silent notification afterwards so you never miss a call entirely |
+| 💬 | **Text them back** | Optional auto-reply SMS — only to contacts on your list, at most once per 30 minutes |
+| 📜 | **History** | See every call that was silenced, with Undo when clearing |
+| ⚡ | **Quick settings tile** | Pause and resume from the notification shade |
+| 💾 | **Backup & restore** | Export your list and settings to a JSON file and restore it later |
+| 🎨 | **Material You** | Colours follow your wallpaper |
+| 🔒 | **Fully offline** | No internet permission at all — nothing leaves your phone |
 
-The fallback stands down whenever screening is active, so the two never fight
-over the ringer.
+---
 
-## Features
+## 📲 Download & install the APK
 
-**Per-contact action.** Each contact is Silent, Vibrate, or Decline. Decline
-needs the screening role — the UI disables it otherwise instead of pretending.
+> **Requirements:** an Android phone running **Android 7.0 (Nougat) or newer**. **Android 10+** is recommended — it silences calls *before* they ring and supports **Decline**.
 
-**Repeat-caller escape hatch.** If the same number calls again within a window
-you choose (1–15 min, default 3), the second call rings normally. This is how
-iOS and Android's own Do Not Disturb behave, and it's what makes silencing a
-family member sane.
+### Step 1 — Download
 
-**Active hours.** Restrict silencing to a time window and a set of weekdays.
-Overnight windows (22:00 → 07:00) are handled; outside the window everyone
-rings.
+- Open this repository on your phone and tap **[`apk/SilentCaller-v1.0.0.apk`](apk/SilentCaller-v1.0.0.apk)**, then tap **Download** (the ⬇️ "Download raw file" button on the right).
+- Or download it on a computer and send it to your phone (USB cable, Google Drive, WhatsApp to yourself, etc.).
 
-**Silence unknown callers.** One switch silences any number not in your address
-book. If contacts permission is missing the lookup answers "known", so a
-missing permission can never silence everybody.
+### Step 2 — Allow installs from your browser / file manager
 
-**Notification afterwards.** A low-importance notification (it must not make a
-sound itself) telling you what was silenced and why.
+Android blocks apps that don't come from the Play Store until you allow it once:
 
-**Auto-reply SMS.** Optional text back to the caller. Only fires for contacts
-actually on your list — auto-replying to silenced unknown numbers would be
-answering spam with your number.
+1. Open the downloaded file (from your **notifications** or the **Downloads** folder).
+2. If you see *"For your security, your phone is not allowed to install unknown apps from this source"*, tap **Settings**.
+3. Turn on **Allow from this source**, then press **Back**.
 
-**Quick settings tile.** Pause and resume from the notification shade.
+> On Xiaomi / Redmi / POCO phones this is under **Settings → Privacy protection → Special permissions → Install unknown apps**.
+> On Samsung phones: **Settings → Apps → ⋮ → Special access → Install unknown apps**.
 
-**Backup / restore.** Export rules and settings as JSON through the system file
-picker, restore the same way. No third-party file plugins — it goes through
-`ACTION_CREATE_DOCUMENT` / `ACTION_OPEN_DOCUMENT` on the existing channel.
+### Step 3 — Install
 
-## Permissions
+1. Tap **Install**.
+2. If **Google Play Protect** shows *"App scanned / unknown developer"*, tap **More details → Install anyway**. This appears for any app that isn't on the Play Store — especially apps that handle calls.
+3. Tap **Open** — Silent Caller is ready. 🎉
 
-| Permission | Needed for | Asked how |
+---
+
+## 🧭 How to use the app
+
+### 1. Make it your call screening app (Android 10+)
+On the status card, tap **Set as call screening app** and accept the system dialog.
+The card turns blue and reads **Active — call screening**. Calls are now silenced *before* the phone rings.
+
+> **Android 7–9, or if you said no:** tap **Allow phone access** and **Allow Do Not Disturb access** instead. The card reads **Active — fallback mode**. This mutes the ringer as the call arrives (a split-second of ringtone may slip through, and Decline works as Silent).
+
+### 2. Add people to silence
+1. Tap **+ Add contact**.
+2. Choose **Choose from contacts** (search and tap a person) or **Enter a number** (type it and tap **Add**).
+3. They appear under **Silenced contacts** — *"Calls from … will be silent."*
+
+### 3. Choose what happens to their calls
+Tap the chip next to a contact (it starts as **Silent**) and pick:
+- 🔕 **Silent** — the call shows on screen with no sound
+- 📳 **Vibrate** — no ringtone, just a buzz
+- 📵 **Decline** — the call is rejected (needs call screening mode)
+
+Tap **✕** to remove someone from the list.
+
+### 4. Turn silencing on or off
+Use the **Silencing** switch on the home screen — or add the **Silent Caller** tile to your quick settings to pause/resume from the notification shade.
+
+### 5. Silence unknown callers
+Turn on **Silence unknown callers** to silence any number that isn't saved in your contacts — great against spam calls.
+
+### 6. Let urgent calls through
+Turn on **Let repeat callers through**. In **Settings**, use the **Within** slider (1–15 min) — if someone calls again within that time, the second call rings normally.
+
+### 7. Only silence at certain times
+Open **Settings** (⚙ icon at the top) → **Only silence at certain times**, then set **From**, **Until** and the weekdays. Outside those hours everyone rings.
+
+### 8. After a silenced call
+In **Settings**:
+- **Notify me** — a quiet notification tells you who called and why it was silenced.
+- **Text them back** — sends your auto-reply **Message** by SMS (only to people on your list, never to unknown numbers).
+
+### 9. See silenced calls
+Tap the 🕘 **history** icon at the top to see **Silenced calls**. Use the clear button to wipe the history — **Undo** brings it back.
+
+### 10. Back up your list
+**Settings → Export to a file** saves your list and settings as JSON wherever you choose. **Restore from a file** brings them back (it replaces the current list).
+
+---
+
+## 🔐 Permissions explained
+
+| Permission | Why it's needed | When it's asked |
 |---|---|---|
-| Call screening role | Primary mode, and declining calls | System dialog, from the status card |
-| `READ_CONTACTS` | Contact picker, and the unknown-caller lookup | Runtime prompt |
-| `READ_PHONE_STATE` + `READ_CALL_LOG` | Fallback mode — the number is hidden without the call log permission on Android 9+ | Runtime prompt |
-| `ACCESS_NOTIFICATION_POLICY` | Fallback mode — changing ringer mode needs Do Not Disturb access | Opens the system DND screen |
-| `VIBRATE` | Vibrate rules | Granted at install |
-| `POST_NOTIFICATIONS` | The after-the-fact notification | Runtime prompt, when you switch it on |
-| `SEND_SMS` | Auto-reply | Runtime prompt, when you switch it on |
+| **Call screening role** | Silence calls before they ring, and decline calls | From the status card (Android 10+) |
+| **Contacts** | The contact picker, and knowing who is "unknown" | When you add a contact |
+| **Phone + Call log** | Fallback mode only — reading the incoming number | Only if call screening isn't used |
+| **Do Not Disturb access** | Fallback mode only — muting the ringer | Only if call screening isn't used |
+| **Notifications** | The quiet "call silenced" notification | When you turn on *Notify me* |
+| **SMS** | Auto-reply | When you turn on *Text them back* |
+| **Vibrate** | Vibrate-only contacts | Granted at install |
 
-If the screening role is granted, none of the fallback permissions are needed;
-the status card hides those buttons.
+With call screening active, the fallback permissions aren't needed and their buttons are hidden.
 
-## Layout
+---
 
-```
-lib/
-  main.dart                  app shell, Material 3 theme seeded from the wallpaper
-  src/
-    models.dart              SilentRule, SilenceAction, Schedule, AppSettings, NativeStatus
-    native_bridge.dart       MethodChannel wrapper
-    app_state.dart           shared ChangeNotifier every screen listens to
-    home_page.dart           status card, master switch, quick toggles, rule list
-    settings_page.dart       schedule, repeat window, notifications, auto-reply, backup
-    history_page.dart        calls that were actually silenced
-    pick_contact_page.dart   searchable contact picker
-    widgets.dart             shared bits: section headers, avatars, chips, formatting
+## 🛡 Privacy & security
 
-android/app/src/main/kotlin/com/example/silent_caller/
-  MainActivity.kt                 MethodChannel, role/permission requests, backup pickers
-  Decision.kt                     the one place that decides what happens to a call
-  Aftermath.kt                    what follows a decision: log, buzz, notify, text back
-  SilentCallScreeningService.kt   primary path
-  PhoneStateReceiver.kt           fallback path
-  RingerGuard.kt                  mute + restore the ringer, survives process death
-  SilentTileService.kt            quick settings tile
-  Store.kt                        rules, settings, repeat memory, activity log
-  Roles.kt                        shared role/permission checks
-```
+- **No internet access** — the app has no network code; nothing is uploaded anywhere.
+- **No record of numbers you didn't choose** — repeat-caller detection stores only salted SHA-256 hashes, never plain numbers.
+- **Not in cloud backups** — your silenced list is kept out of Google backup and device transfer; use Export if you want a copy.
+- **Can't be tricked into muting your phone** — the app checks with Android that the line is really ringing, and a safety alarm always restores the ringer within two minutes.
+- **Auto-reply is rate-limited** — one SMS per caller per 30 minutes, so a run of calls can't become a run of charges.
 
-### Three things that make it actually work
+---
 
-**Rules and settings live in native `SharedPreferences`, not in Dart.** The
-screening service, the receiver and the tile are all started by the system when
-the Flutter engine is dead, so Dart can never be the source of truth. Dart
-writes through the MethodChannel; `Store` is the only copy that matters.
+## 🛠 Tech stack
 
-**One decision engine, two callers.** `Decision.evaluate()` is the single place
-that weighs the master switch, the schedule, the repeat window, the rules and
-the unknown-caller setting. The screening service and the fallback receiver both
-route through it, so the two paths cannot drift apart.
+| Layer | Technology |
+|---|---|
+| UI | **Flutter** (Material 3, colours seeded from the wallpaper) |
+| State | `ChangeNotifier` shared by every screen |
+| Native layer | **Kotlin** — `CallScreeningService`, `PHONE_STATE` receiver, quick settings `TileService` |
+| Bridge | Flutter **MethodChannel** |
+| Storage | Native `SharedPreferences` (works even when the Flutter engine isn't running) |
+| Contacts | `flutter_contacts` |
+| Backup | System file picker (`ACTION_CREATE_DOCUMENT` / `ACTION_OPEN_DOCUMENT`) |
+| Testing | Flutter tests + Kotlin unit tests for the rule logic |
 
-**Numbers are matched on digits, with a suffix comparison.** An incoming call
-shows up as `+919876543210`, the contact stores `098765 43210`. Both are
-stripped to digits and matched if one ends with the other, requiring at least 7
-shared digits. Withheld and private numbers never match — they ring normally.
+**How it works:** Android starts the screening service when a call comes in — even if the app is closed. A single decision engine (`Decision.kt`) checks the master switch, active hours, the repeat window, your list and the unknown-caller setting, and both the screening and fallback paths use it, so they always agree.
 
-## Icons
+---
 
-`tool/make_icons.py` draws the bell-with-slash
-mark with PIL and writes every density: adaptive foreground + monochrome
-(themed icons), legacy square and round launcher PNGs, and the white
-status-bar / quick-settings glyph. The adaptive background is a gradient vector
-in `res/drawable/ic_launcher_background.xml`.
+## 🧑‍💻 Build it from source
 
-## Running it
+### Prerequisites
+- [Flutter SDK](https://docs.flutter.dev/get-started/install) (Dart 3+)
+- Android Studio or VS Code with the Flutter extension
+- A real Android phone (call screening can't be tested properly on an emulator)
 
-```
+### Run
+
+```bash
+git clone https://github.com/PoojaSolanki14/silent_caller.git
+cd silent_caller
+flutter pub get
 flutter run
 ```
 
-`android/gradle.properties` sets `kotlin.incremental=false`. The pub cache is on
-`C:` while this project is on `D:`, and Kotlin's relocatable incremental caches
-cannot compute a relative path across drive roots — without the flag the build
-fails with *"this and base files have different roots"*. Remove it if the
-project ever moves onto the same drive as the pub cache.
+### Useful commands
 
-On Xiaomi/MIUI devices `flutter install` can fail with
-`INSTALL_FAILED_USER_RESTRICTED`. `adb install -r -t <apk>` goes through, or
-enable "Install via USB" in developer options.
-
-**Dependency note:** `dynamic_color` is deliberately *not* used. Version 2.x
-targets a different Material library and won't type-check against Flutter's
-`ColorScheme`; version 1.8.1 pins `compileSdk 31` and fails AAR metadata checks.
-The wallpaper accent is read directly from `android.R.color.system_accent1_500`
-over the existing channel instead, and `ColorScheme.fromSeed` does the rest.
-
-## Testing on a device
-
-1. Install, open, tap **Set as call screening app**, accept the system dialog.
-2. The status card should turn to *Active — call screening*.
-3. Tap **Add contact**, pick someone, and set their action with the chip.
-4. Call the phone from that number. The screen lights up, nothing sounds.
-5. Open the history screen — the call is listed as `no ring`.
-
-To exercise the fallback instead, decline the screening role and grant phone +
-DND access; the card switches to *Active — fallback mode*.
-
-Watch decisions land in real time:
-
-```
-adb logcat -s SilentCaller
+```bash
+flutter analyze               # static analysis
+flutter test                  # Flutter tests
+flutter build apk --release   # installable APK
+adb logcat -s SilentCaller    # watch each call's decision live
 ```
 
-Each incoming call logs its outcome and the reason, e.g.
-`SILENCE for +919876543210 - on the silenced list`.
+The APK is created at `build/app/outputs/flutter-apk/app-release.apk`.
+For your own release key, create `android/key.properties` (git-ignored); without it the release build is signed with the debug key.
 
-## Security
+> On Xiaomi phones `flutter install` may fail with `INSTALL_FAILED_USER_RESTRICTED` — enable **Install via USB** in Developer options, or use `adb install -r <apk>`.
 
-**The `PHONE_STATE` receiver is authenticated against reality.** A receiver for
-a system broadcast must be exported, so any app on the device can send it a
-forged `PHONE_STATE` naming any number. Unchecked, that is a way to mute
-somebody's ringer on demand: fake a RINGING, never send the IDLE. So the
-receiver asks `TelephonyManager` whether the line is actually ringing before it
-touches anything - a forged intent cannot change that answer. Belt and braces,
-`RingerGuard` arms a two-minute alarm whenever it mutes, so a muted ringer can
-never outlive the call that caused it even if the process is killed.
+The full technical write-up — how calls are silenced, the security design and notes for publishing — is in **[docs/DEVELOPER_GUIDE.md](docs/DEVELOPER_GUIDE.md)**.
 
-**No readable record of who called you.** Repeat-caller detection and the
-auto-reply cooldown only need to answer "have I seen this number before?", so
-they are keyed by a SHA-256 hash salted with a per-install random value. The app
-holds no plaintext log of numbers it merely observed - only of the ones it acted
-on, which is the history you asked to see. The salt never leaves the device and
-is excluded from export.
+---
 
-**Nothing is backed up off the phone.** `allowBackup="false"` plus explicit
-`dataExtractionRules` and `backup_rules.xml` keep the silenced list out of
-Google's cloud backup and out of device-to-device transfer. Use the in-app
-Export if you want a copy, so the choice is yours and you pick where it lands.
-
-**Auto-reply is rate limited.** Every reply is a billable SMS, so it is one per
-caller per 30 minutes. A run of calls cannot become a run of charges.
-
-**Release builds are properly signed and not debuggable.** A debug build is
-`debuggable`, which means any local process can attach to it, and the Dart VM
-service listens on localhost. For an app holding the call screening role that is
-the wrong build to leave installed - use `flutter build apk --release`. Signing
-comes from `android/key.properties`, which is gitignored along with the
-keystore.
-
-**No network code at all.** Nothing leaves the phone except the SMS you
-explicitly configure.
-
-The screening service and the tile are guarded by `BIND_SCREENING_SERVICE` and
-`BIND_QUICK_SETTINGS_TILE`, so only the OS can bind them. Prefs are
-`MODE_PRIVATE`. Backup import is parse-only with exceptions caught; the worst a
-malicious file can do is give you a junk rule list.
-
-Two things are inherent to the job and cannot be designed away: holding the
-screening role means the app sees every incoming number, and an exported backup
-is plaintext names and numbers wherever you choose to save it.
-
-### Keystore
-
-`android/upload-keystore.p12` and `android/key.properties` are generated and
-gitignored. **Back them up offline.** If you publish with this key and then lose
-it, you can never ship an update to that listing - Google cannot reset it for
-you.
-
-Without `key.properties` present (a fresh clone, CI) release builds fall back to
-the debug key rather than failing, so check what you actually signed before
-shipping:
+## 📁 Project structure
 
 ```
-apksigner verify --print-certs build/app/outputs/flutter-apk/app-release.apk
+silent_caller/
+├── apk/                         # Ready-to-install APK
+├── screenshots/                 # Images used in this README
+├── lib/
+│   ├── main.dart                # App shell and Material 3 theme
+│   └── src/
+│       ├── home_page.dart       # Status card, switches, silenced contacts
+│       ├── settings_page.dart   # Active hours, repeat window, notify, auto-reply, backup
+│       ├── history_page.dart    # Silenced calls
+│       ├── pick_contact_page.dart
+│       ├── app_state.dart       # Shared state
+│       ├── models.dart          # Rules, actions, schedule, settings
+│       ├── native_bridge.dart   # MethodChannel wrapper
+│       └── widgets.dart
+├── android/app/src/main/kotlin/com/example/silent_caller/
+│   ├── SilentCallScreeningService.kt   # Primary path (Android 10+)
+│   ├── PhoneStateReceiver.kt           # Fallback path
+│   ├── Decision.kt                     # Decides what happens to each call
+│   ├── Aftermath.kt                    # History, vibration, notification, SMS
+│   ├── RingerGuard.kt                  # Mutes and always restores the ringer
+│   ├── SilentTileService.kt            # Quick settings tile
+│   ├── Store.kt / Roles.kt / MainActivity.kt
+├── tool/make_icons.py           # Generates the launcher and tile icons
+└── docs/                        # Developer guide
 ```
 
-It should say `CN=Silent Caller`, not `CN=Android Debug`.
+---
 
-## Before publishing
+## ❓ FAQ & troubleshooting
 
-`CallScreeningService`, `READ_CALL_LOG` and `SEND_SMS` all fall under Play
-Store's restricted permissions policy. Publishing needs a permissions
-declaration justifying each one; "silence calls from selected contacts" is an
-accepted use case for the first two, but SMS auto-reply is the hardest to get
-approved and is the obvious thing to cut from a Play build. None of this applies
-to sideloading for personal use.
+**"App not installed" error**
+An older copy signed with a different key may already be installed. Uninstall the old Silent Caller first, then install again.
 
-Also worth doing before a release build: change `applicationId` off
-`com.example.silent_caller` and add a real signing config in
-`android/app/build.gradle.kts`.
+**Play Protect warns about the app**
+Normal for apps installed outside the Play Store, especially call apps. Tap **More details → Install anyway**.
+
+**A silenced contact's call still rang**
+Check the card says **Active**, the **Silencing** switch is on, and you're inside your **active hours**. If **Let repeat callers through** is on, a second call within the window rings on purpose. In fallback mode a split-second of ringtone can slip through — use call screening on Android 10+.
+
+**"Decline" is greyed out**
+Declining needs call screening mode. Tap **Set as call screening app** on the status card.
+
+**I don't see the screening option**
+It needs Android 10 or newer. On older versions the app uses fallback mode.
+
+**Contacts list is empty**
+Allow the Contacts permission — tap **Open settings** on the picker screen.
+
+**Auto-reply isn't sending**
+Allow the SMS permission, and remember it only replies to contacts on your list (never unknown numbers), once per 30 minutes.
+
+---
+
+<div align="center">
+
+Made with ❤️ using Flutter by **[Pooja Solanki](https://github.com/PoojaSolanki14)**
+
+</div>

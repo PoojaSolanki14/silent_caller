@@ -22,3 +22,7 @@ android/*.jks
 # IDE
 .idea/
 .vscode/
+
+# Kotlin daemon logs and local notes
+.kotlin/
+PROJECT_NOTES.md
